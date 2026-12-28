@@ -22,6 +22,7 @@ export function createApp() {
   app.use(expressLayouts);
   app.set('layout', 'layout');
   app.use('/public', express.static(path.join(__dirname, '..', 'public')));
+  app.use('/views', express.static(path.join(__dirname, 'views')));
 
   // Store de sesiones en Postgres (misma DB que el resto de los datos,
   // así no dependemos de Redis para este alcance). La tabla "session"

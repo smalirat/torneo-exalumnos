@@ -27,7 +27,7 @@ const REGEX_CATEGORIA = /CATEGORIA\s*["']?([ABC])["']?/;
 
 // Valores que no son un campeón real: edición en curso, año sin torneo
 // o campeón desconocido. No se importan (y se reportan como omitidos).
-const PLACEHOLDERS = new Set(['PROXIMAMENTE!!', 'S.N.', 'S/N', 'SN', 'NN']);
+const PLACEHOLDERS = new Set(['PROXIMAMENTE!!']);
 
 function esAnioValido(valor: unknown): valor is number {
   const anio = typeof valor === 'number' ? valor : Number(valor);

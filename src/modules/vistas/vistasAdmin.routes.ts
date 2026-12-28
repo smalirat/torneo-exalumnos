@@ -9,6 +9,8 @@ import { z, ZodError } from 'zod';
 import { prisma } from '../../lib/prisma';
 import { requireRoleView } from '../../middleware/authView';
 import { AppError } from '../../utils/AppError';
+import { importarHistoria } from '../excel/imports/historiaImport.service';
+import { ValidationError } from '../../utils/AppError'; 
 
 import {
   asyncViewHandler,
@@ -793,3 +795,23 @@ vistasAdminRouter.post(
 
 // Pantallas operativas (partidos, jugadores, disciplina, campeones, eventos).
 vistasAdminRouter.use(adminOperativoRouter);
+
+vistasAdminRouter.post(
+  '/campeones/importar-historia',
+  upload.single('archivo'),
+  asyncViewHandler(async (req, res) => {
+    if (!req.file) {
+      throw new ValidationError('Falta el archivo Excel');
+    }
+    const fs = await import('fs');
+    
+    // Leemos el archivo y llamamos a tu servicio exclusivo de historia
+    const resumen = await importarHistoria(req.file.buffer ?? fs.readFileSync(req.file.path));
+    
+    // Redirigimos de vuelta a la vista de campeones con un mensaje de éxito
+    res.redirect(
+      '/panel/admin/campeones?ok=' +
+        encodeURIComponent(`Historia importada: ${resumen.campeonesCreados} campeones cargados.`)
+    );
+  })
+);

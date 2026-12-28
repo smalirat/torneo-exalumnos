@@ -1,0 +1,162 @@
+/* Contenedor principal */
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* --- Headers y Filtros --- */
+.dashboard-section {
+  margin-bottom: 30px;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 15px;
+}
+.section-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #1a202c;
+}
+.section-header .subtitle {
+  font-size: 0.85rem;
+  color: #718096;
+  text-transform: uppercase;
+}
+
+.global-filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+.global-filters select {
+  padding: 8px 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+  font-weight: 500;
+  color: #2d3748;
+  outline: none;
+}
+
+.empty-state-small {
+  color: #a0aec0;
+  font-size: 0.9rem;
+  padding: 10px 0;
+}
+
+/* --- Tarjeta Contenedora Principal (Estilo Homogéneo) --- */
+.tournament-card-group {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  margin-bottom: 35px;
+  overflow: hidden;
+}
+
+/* Cabecera general en Rojo Institucional */
+.tournament-card-header {
+  background-color: #900000; 
+  color: white;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tournament-card-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+}
+.tournament-sub-badge {
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* Cuerpo continuo de la tarjeta */
+.tournament-card-body {
+  padding: 0;
+}
+
+/* Sección de cada categoría/zona dentro de la tarjeta */
+.tournament-section-item {
+  padding: 20px;
+}
+.tournament-section-item.with-divider {
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Título estilo etiqueta sutil e integrado */
+.section-category-badge {
+  display: inline-block;
+  border-left: 4px solid #900000;
+  background: #f8fafc;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1a202c;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 15px;
+  border-radius: 0 4px 4px 0;
+  border-top: 1px solid #edf2f7;
+  border-right: 1px solid #edf2f7;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.card-section-block {
+  margin-bottom: 0;
+}
+
+/* Ajustes de las tablas dentro del contenedor unificado */
+.tournament-section-item .standings-table {
+  margin-bottom: 0;
+  box-shadow: none;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* --- Bloques de Carruseles (Resultados y Próximos Partidos) --- */
+.global-results-section {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 30px;
+}
+
+.matches-carousel.horizontal-scroll {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Barra de desplazamiento moderna y sutil */
+.matches-carousel.horizontal-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.matches-carousel.horizontal-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+.matches-carousel.horizontal-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.matches-carousel.horizontal-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

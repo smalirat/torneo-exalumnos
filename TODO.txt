@@ -1,7 +1,5 @@
 
-"Two flags: historical titles are attributed to APERTURA (the sheet doesn't say Apertura/Clausura 
-— one constant to change if you ever know better), 
-and teams are matched case-insensitively so GULP/BOCHA FC reuse existing rows while MERENGUETENGUE etc. get created fresh."
+
 
 Autogenerar partidos?
     Autogenerar partidos interzonales y zonales seguro, pero lo haria post frontend.
@@ -9,3 +7,6 @@ Autogenerar partidos?
 
 Embellecer front
     (Agrega una pagina para campeones)
+
+refactor excel import
+agregar controllers

@@ -1,0 +1,24 @@
+/* --- Tabs --- */
+.tabs-container {
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 30px;
+}
+.tabs-list {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 20px;
+}
+.tab-item a {
+  display: block;
+  padding: 10px 15px;
+  text-decoration: none;
+  color: #555;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+}
+.tab-item.active a {
+  color: #900000; /* Color rojo oscuro del header de la imagen */
+  border-bottom-color: #900000;
+}

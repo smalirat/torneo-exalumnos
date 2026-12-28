@@ -1,0 +1,180 @@
+/* Título Principal Centrado */
+.page-main-title {
+  text-align: center;
+  margin-bottom: 40px;
+  margin-top: 10px;
+}
+.page-main-title h1 {
+  font-size: 2.5rem;
+  color: #1c3d5a;
+  margin: 0;
+  font-weight: 700;
+}
+.page-main-title h1 span {
+  border-bottom: 4px solid #900000;
+  padding-bottom: 4px;
+}
+
+/* Barra de Categoría (SEGUNDA - Superior) */
+.category-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+.category-title {
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  margin: 0;
+  color: #1a202c;
+  font-weight: 700;
+}
+.category-links {
+  display: flex;
+  gap: 25px;
+}
+.category-links a {
+  text-decoration: none;
+  color: #4a5568;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding-bottom: 11px; /* Para que la línea quede pegada al borde inferior */
+  margin-bottom: -11px;
+}
+.category-links a:hover {
+  color: #1a202c;
+}
+.category-links a.active {
+  color: #900000;
+  border-bottom: 3px solid #900000;
+}
+
+/* Título de la Fecha (Fecha 25 - 17 de oct...) */
+.jornada-header {
+  margin-bottom: 15px;
+}
+.jornada-header h3 {
+  font-size: 1.3rem;
+  margin: 0;
+  color: #1a202c;
+  font-weight: 700;
+}
+.jornada-header small {
+  color: #64748b;
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+/* --- Tabla de Fixture Estilo Imagen --- */
+.fixture-table-wrapper {
+  border: 1px solid #900000;
+  border-radius: 8px 8px 4px 4px;
+  overflow: hidden;
+  background: white;
+}
+
+.fixture-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Cabecera Roja Fuerte */
+.fixture-table th {
+  background-color: #900000;
+  color: white;
+  padding: 12px 15px;
+  font-weight: 600;
+}
+
+.fixture-table th.col-local { text-align: right; width: 40%; }
+.fixture-table th.col-visitante { text-align: left; width: 40%; }
+.fixture-table th.col-center { text-align: center; width: 20%; }
+
+/* Navegador de Jornada (Flechitas y Dropdown en la cabecera) */
+.jornada-navigator {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-arrow {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0 5px;
+}
+.nav-arrow:hover { opacity: 0.8; }
+.nav-arrow.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+.jornada-select {
+  background: transparent;
+  color: white;
+  border: none;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  outline: none;
+  text-align: center;
+}
+.jornada-select option {
+  color: #1a202c; /* Para que al desplegarse en Windows/Mac se lea bien */
+}
+
+/* Filas de Partido */
+.fixture-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+.fixture-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Alineación de Equipos y Escudos */
+.team-cell {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.team-cell.local {
+  justify-content: flex-end;
+  text-align: right;
+}
+.team-cell.visitante {
+  justify-content: flex-start;
+  text-align: left;
+}
+.team-name {
+  font-weight: 600;
+  color: #1a202c;
+  font-size: 1.05rem;
+}
+.team-shield {
+  width: 32px;
+  height: 32px;
+  background-color: #f1f5f9;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Marcador Central */
+.score-cell {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #900000;
+}
+.vs-text {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Sutil hover para las filas (Opcional, queda muy bien) */
+.fixture-table tbody tr:hover {
+  background-color: #f8fafc;
+}

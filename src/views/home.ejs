@@ -1,33 +1,96 @@
-<h1>Torneo de Exalumnos — Colegio Marianista</h1>
-<p class="subtitle">Elegí un torneo para ver la tabla de posiciones, o navegá directo con el menú de arriba.</p>
+<!-- Carga de CSS de Componentes -->
+<link rel="stylesheet" href="/views/home.css" />
+<link rel="stylesheet" href="/views/partials/tabs/tabs.css" />
+<link rel="stylesheet" href="/views/partials/tarjeta-partido/tarjeta-partido.css" />
+<link rel="stylesheet" href="/views/partials/tabla-posiciones/tabla-posiciones.css" />
 
-<div class="card">
+<div class="dashboard-container">
+  <%- include('partials/tabs/tabs', { activeTab: 'home' }) %>
+
+  <!-- Filtro Único: Selector de Torneo -->
+  <form action="/panel" method="GET" class="global-filters" id="filtros-form">
+    <select name="torneoId" onchange="this.form.submit()">
+      <% torneos.forEach(t => { %>
+        <option value="<%= t.id %>" <%= torneoSeleccionado && torneoSeleccionado.id === t.id ? 'selected' : '' %>>
+          <%= t.temporada.anio %> - <%= t.nombre %>
+        </option>
+      <% }) %>
+    </select>
+  </form>
+
   <% if (torneos.length === 0) { %>
-    <p class="empty-state">Todavía no hay torneos cargados.</p>
+    <p class="empty-state">No hay torneos cargados en el sistema todavía.</p>
   <% } else { %>
-    <% torneos.forEach(function(torneo) { %>
-      <h2><%= torneo.temporada.anio %> — <%= torneo.nombre %></h2>
-      <% if (torneo.categorias.length === 0) { %>
-        <p class="empty-state">Sin categorías cargadas todavía.</p>
-      <% } else { %>
-        <p>
-          <% torneo.categorias.forEach(function(categoria) { %>
-            <% if (categoria.zonas.length === 0) { %>
-              <a class="button" href="/panel/standings?categoriaId=<%= categoria.id %>">Categoría <%= categoria.nombre %></a>
-            <% } else { %>
-              <% categoria.zonas.forEach(function(zona) { %>
-                <a class="button" href="/panel/standings?categoriaId=<%= categoria.id %>&zonaId=<%= zona.id %>">
-                  <%= categoria.nombre %> - <%= zona.nombre %>
-                </a>
-              <% }) %>
-            <% } %>
+
+    <!-- BLOQUE SUPERIOR: Últimos Resultados Globales del Torneo -->
+    <section class="dashboard-section global-results-section">
+      <div class="section-header">
+        <div class="header-titles">
+          <h2>Últimos Resultados</h2>
+          <span class="subtitle"><%= torneoSeleccionado.nombre %> <%= torneoSeleccionado.temporada.anio %></span>
+        </div>
+      </div>
+      
+      <div class="matches-carousel horizontal-scroll">
+        <% if (ultimosPartidosGlobales.length === 0) { %>
+          <p class="empty-state-small">No hay partidos jugados recientemente en este torneo.</p>
+        <% } else { %>
+          <% ultimosPartidosGlobales.forEach(partido => { %>
+            <%- include('partials/tarjeta-partido/tarjeta-partido', { partido: partido }) %>
           <% }) %>
-        </p>
-        <p><a href="/panel/goleadores?torneoId=<%= torneo.id %>">Goleadores</a> ·
-           <a href="/panel/figuras?torneoId=<%= torneo.id %>">Figuras</a> ·
-           <a href="/panel/imbatibles?torneoId=<%= torneo.id %>">Imbatibles</a> ·
-           <a href="/panel/sancionados?torneoId=<%= torneo.id %>">Sancionados</a></p>
-      <% } %>
-    <% }) %>
+        <% } %>
+      </div>
+    </section>
+
+    <section class="dashboard-section global-results-section">
+      <div class="section-header">
+        <div class="header-titles">
+          <h2>Próximos Partidos</h2>
+          <span class="subtitle">Fixture pendiente</span>
+        </div>
+      </div>
+      
+      <div class="matches-carousel horizontal-scroll">
+        <% if (proximosPartidosGlobales.length === 0) { %>
+          <p class="empty-state-small">No hay próximos partidos programados.</p>
+        <% } else { %>
+          <% proximosPartidosGlobales.forEach(partido => { %>
+            <%- include('partials/tarjeta-partido/tarjeta-partido', { partido: partido }) %>
+          <% }) %>
+        <% } %>
+      </div>
+    </section>
+
+    <!-- TARJETA UNICA GENERAL (Estilo Homogéneo / Imagen 2) -->
+    <div class="tournament-card-group">
+      
+      <!-- Cabecera general de la tarjeta en Rojo -->
+      <div class="tournament-card-header">
+        <h2>Tablas de Posiciones</h2>
+        <span class="tournament-sub-badge"><%= torneoSeleccionado.temporada.anio %></span>
+      </div>
+
+      <!-- Cuerpo continuo donde convergen todas las categorías/zonas -->
+      <div class="tournament-card-body">
+        
+        <% secciones.forEach((seccion, index) => { %>
+          <div class="tournament-section-item <%= index > 0 ? 'with-divider' : '' %>">
+            
+            <!-- Pequeño título integrado estilo etiqueta elegante (como en la imagen 2) -->
+            <div class="section-category-badge">
+              <span><%= seccion.tituloSeccion %></span>
+            </div>
+
+            <!-- Tabla de Posiciones integrada de forma continua -->
+            <div class="card-section-block">
+              <%- include('partials/tabla-posiciones/tabla-posiciones', { tabla: seccion.tabla }) %>
+            </div>
+
+          </div>
+        <% }) %>
+
+      </div>
+    </div>
+      </div>
+    </div>
   <% } %>
-</div>

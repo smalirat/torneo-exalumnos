@@ -1,41 +1,161 @@
-<h1>Partidos</h1>
-<p class="subtitle">Historial y próximos partidos.</p>
+<link rel="stylesheet" href="/views/home.css" />
+<link rel="stylesheet" href="/views/partidos.css" />
+<!-- Carga del CSS de la tabla para reutilizarla aquí -->
+<link rel="stylesheet" href="/views/partials/tabla-posiciones/tabla-posiciones.css" />
 
-<div class="card">
-  <% if (partidos.length === 0) { %>
-    <p class="empty-state">No hay partidos cargados con estos filtros.</p>
-  <% } else { %>
-    <table>
-      <thead>
-        <tr>
-          <th>Fecha</th>
-          <th class="num">Jornada</th>
-          <th>Categoría</th>
-          <th>Local</th>
-          <th class="num">Resultado</th>
-          <th>Visitante</th>
-          <th>Campo</th>
-          <th>Estado</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% partidos.forEach(function(p) { %>
-          <tr>
-            <td><%= new Date(p.fecha).toLocaleDateString('es-AR') %></td>
-            <td class="num"><%= p.jornada %></td>
-            <td><%= p.categoria.nombre %><%= p.zona ? ' - ' + p.zona.nombre : '' %></td>
-            <td><%= p.equipoLocal.nombre %></td>
-            <td class="num">
-              <% if (p.golesLocal !== null && p.golesVisitante !== null) { %>
-                <%= p.golesLocal %> - <%= p.golesVisitante %>
-              <% } else { %>—<% } %>
-            </td>
-            <td><%= p.equipoVisitante.nombre %></td>
-            <td><%= p.campo || '-' %><%= p.horario ? ' (' + p.horario + ')' : '' %></td>
-            <td><%= p.estado %></td>
-          </tr>
+<div class="dashboard-container">
+  <%- include('partials/tabs/tabs', { activeTab: 'partidos' }) %>
+
+  <!-- Título Principal -->
+  <div class="page-main-title">
+    <h1>Fixture y <span>Resultados</span></h1>
+  </div>
+
+  <!-- Formulario de Filtros (Mantiene la subsección actual) -->
+  <form action="/panel/partidos" method="GET" class="global-filters" id="filtros-form">
+    <input type="hidden" name="subseccion" value="<%= subseccion %>">
+    
+    <select name="torneoId" onchange="if(this.form.categoriaId) this.form.categoriaId.disabled=true; if(this.form.zonaId) this.form.zonaId.disabled=true; this.form.submit()">
+      <% torneos.forEach(t => { %>
+        <option value="<%= t.id %>" <%= torneoSeleccionado && torneoSeleccionado.id === t.id ? 'selected' : '' %>><%= t.temporada.anio %> - <%= t.nombre %></option>
+      <% }) %>
+    </select>
+    
+    <% if (torneoSeleccionado && torneoSeleccionado.categorias.length > 1) { %>
+      <select name="categoriaId" onchange="if(this.form.zonaId) this.form.zonaId.disabled=true; this.form.submit()">
+        <% torneoSeleccionado.categorias.forEach(c => { %>
+          <option value="<%= c.id %>" <%= categoriaSeleccionada && categoriaSeleccionada.id === c.id ? 'selected' : '' %>>Categoría <%= c.nombre %></option>
         <% }) %>
-      </tbody>
-    </table>
+      </select>
+    <% } else if (torneoSeleccionado && torneoSeleccionado.categorias.length === 1) { %>
+      <input type="hidden" name="categoriaId" value="<%= torneoSeleccionado.categorias[0].id %>" />
+    <% } %>
+
+    <% if (categoriaSeleccionada && categoriaSeleccionada.zonas.length > 0) { %>
+      <select name="zonaId" onchange="this.form.submit()">
+        <% categoriaSeleccionada.zonas.forEach(z => { %>
+          <option value="<%= z.id %>" <%= zonaSeleccionada && zonaSeleccionada.id === z.id ? 'selected' : '' %>><%= z.nombre %></option>
+        <% }) %>
+      </select>
+    <% } %>
+  </form>
+
+  <% if (torneos.length === 0) { %>
+    <p class="empty-state">No hay torneos con partidos cargados en el sistema.</p>
+  <% } else { %>
+
+    <!-- Barra de Categoría y Sub-Tabs -->
+    <div class="category-header-bar">
+      <h2 class="category-title">
+        <%= categoriaSeleccionada.nombre %> <%= zonaSeleccionada ? '- ' + zonaSeleccionada.nombre : '' %>
+      </h2>
+      <div class="category-links">
+        <a href="javascript:void(0)" onclick="cambiarSubseccion('resultados')" class="<%= subseccion === 'resultados' ? 'active' : '' %>">Resultados</a>
+        <a href="javascript:void(0)" onclick="cambiarSubseccion('posiciones')" class="<%= subseccion === 'posiciones' ? 'active' : '' %>">Posiciones</a>
+        <a href="javascript:void(0)" onclick="cambiarSubseccion('proximos')" class="<%= subseccion === 'proximos' ? 'active' : '' %>">Próximos partidos</a>
+      </div>
+    </div>
+
+    <!-- RENDERIZADO CONDICIONAL SEGÚN LA PESTAÑA -->
+    <% if (subseccion === 'posiciones') { %>
+      
+      <!-- Componente Reutilizado de Tabla -->
+      <div class="card-section-block" style="margin-top: 30px;">
+        <%- include('partials/tabla-posiciones/tabla-posiciones', { tabla: tabla }) %>
+      </div>
+
+    <% } else { %>
+
+      <!-- Componente de Fixture (Para Resultados o Próximos) -->
+      <% if (jornadasDisponibles.length > 0) { %>
+        
+        <div class="jornada-header">
+          <h3>Fecha <%= jornadaActual %> <small>- <%= fechaJornadaStr %></small></h3>
+        </div>
+
+        <div class="fixture-table-wrapper">
+          <table class="fixture-table">
+            <thead>
+              <tr>
+                <th class="col-local">Local</th>
+                <th class="col-center">
+                  <div class="jornada-navigator">
+                    <% 
+                      const idx = jornadasDisponibles.indexOf(jornadaActual);
+                      const prevJ = idx > 0 ? jornadasDisponibles[idx - 1] : null;
+                      const nextJ = idx < jornadasDisponibles.length - 1 ? jornadasDisponibles[idx + 1] : null;
+                    %>
+                    <a href="javascript:void(0)" onclick="<%= prevJ ? `cambiarJornada(${prevJ})` : '' %>" class="nav-arrow <%= !prevJ ? 'disabled' : '' %>">&lt;</a>
+                    
+                    <select class="jornada-select" onchange="cambiarJornada(this.value)">
+                      <% jornadasDisponibles.forEach(j => { %>
+                        <option value="<%= j %>" <%= j === jornadaActual ? 'selected' : '' %>>Fecha <%= j %></option>
+                      <% }) %>
+                    </select>
+
+                    <a href="javascript:void(0)" onclick="<%= nextJ ? `cambiarJornada(${nextJ})` : '' %>" class="nav-arrow <%= !nextJ ? 'disabled' : '' %>">&gt;</a>
+                  </div>
+                </th>
+                <th class="col-visitante">Visitante</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% partidosJornada.forEach(partido => { %>
+                <tr class="<%= partido.estado === 'PENDIENTE' ? 'pendiente' : '' %>">
+                  <td class="team-cell local">
+                    <span class="team-name"><%= partido.equipoLocal.nombre %></span>
+                    <div class="team-shield"></div>
+                  </td>
+                  <td class="score-cell">
+                    <% if (partido.estado === 'JUGADO') { %>
+                      <strong><%= partido.golesLocal %> - <%= partido.golesVisitante %></strong>
+                    <% } else { %>
+                      <span class="vs-text">VS</span>
+                    <% } %>
+                  </td>
+                  <td class="team-cell visitante">
+                    <div class="team-shield"></div>
+                    <span class="team-name"><%= partido.equipoVisitante.nombre %></span>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+
+      <% } else { %>
+        <p class="empty-state">No hay fechas disponibles para esta sección.</p>
+      <% } %>
+
+    <% } %> <!-- Fin del If (subseccion) -->
   <% } %>
+
 </div>
+
+<!-- Scripts de Navegación -->
+<script>
+function cambiarSubseccion(sub) {
+  const form = document.getElementById('filtros-form');
+  form.querySelector('input[name="subseccion"]').value = sub;
+  
+  // Al cambiar de pestaña (ej. de Resultados a Próximos), limpiamos la fecha elegida
+  // para que el backend calcule automáticamente la fecha más reciente/próxima.
+  let inputJornada = form.querySelector('input[name="jornada"]');
+  if (inputJornada) inputJornada.remove();
+  
+  form.submit();
+}
+
+function cambiarJornada(nuevaJornada) {
+  const form = document.getElementById('filtros-form');
+  let inputJornada = form.querySelector('input[name="jornada"]');
+  if (!inputJornada) {
+    inputJornada = document.createElement('input');
+    inputJornada.type = 'hidden';
+    inputJornada.name = 'jornada';
+    form.appendChild(inputJornada);
+  }
+  inputJornada.value = nuevaJornada;
+  form.submit();
+}
+</script>

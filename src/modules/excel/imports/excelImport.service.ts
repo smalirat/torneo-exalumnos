@@ -11,6 +11,7 @@ import { parsearSancionados, parsearAmonestados } from '../parsers/sancionados.p
 import { establecerGoleador } from '../../goleadores/goleadores.service';
 import { establecerFigura } from '../../figuras/figuras.service';
 import { establecerImbatible } from '../../imbatibles/imbatibles.service';
+import { importarHistoria } from './historiaImport.service';
 
 export interface ResumenImportacion {
   equiposCreados: number;
@@ -442,6 +443,7 @@ export async function importarExcel(torneoId: number, archivo: ArchivoImportacio
     await procesarFiguras(libro, torneoId, resumen);
     await procesarImbatibles(libro, torneoId, resumen);
     await procesarSancionados(libro, torneoId, resumen);
+    await importarHistoria(archivo.buffer);
 
     await prisma.importacionExcel.update({
       where: { id: importacion.id },

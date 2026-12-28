@@ -1,0 +1,39 @@
+<div class="card-table-wrapper">
+  <table class="standings-table">
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th>Equipos</th>
+        <th class="num">J</th>
+        <th class="num">G</th>
+        <th class="num">E</th>
+        <th class="num">P</th>
+        <th class="num">+/-</th>
+        <th class="num">DG</th>
+        <th class="num">PTS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (tabla.length === 0) { %>
+        <tr><td colspan="9" style="text-align: center; padding: 20px;">No hay equipos registrados</td></tr>
+      <% } else { %>
+        <% tabla.forEach(function(fila) { %>
+          <tr class="<%= fila.empatadoSinResolver ? 'empatado' : '' %>">
+            <td class="num"><%= fila.posicion %></td>
+            <td class="team-cell">
+              <div class="team-shield small"></div>
+              <span><%= fila.nombre %></span>
+            </td>
+            <td class="num"><%= fila.pj %></td>
+            <td class="num"><%= fila.pg %></td>
+            <td class="num"><%= fila.pe %></td>
+            <td class="num"><%= fila.pp %></td>
+            <td class="num"><%= fila.gf %>-<%= fila.ge %></td>
+            <td class="num"><%= fila.dif > 0 ? '+' + fila.dif : fila.dif %></td>
+            <td class="num pts"><strong><%= fila.ptos %></strong></td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,38 @@
+
+
+/* --- Tabla de Posiciones --- */
+.table-wrapper {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.standings-table thead th {
+  background-color: #900000; /* Fondo rojo de la imagen */
+  color: white;
+  text-align: left;
+  padding: 12px 15px;
+  font-size: 0.85rem;
+}
+.standings-table tbody td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #edf2f7;
+  color: #2d3748;
+}
+.standings-table th.num, 
+.standings-table td.num {
+  text-align: center;
+}
+.team-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+.pts strong {
+  font-size: 1.1rem;
+}

@@ -1,0 +1,23 @@
+<div class="match-card">
+  <div class="team-row">
+    <div class="team-info">
+      <div class="team-shield"></div>
+      <span class="team-name"><%= partido.equipoLocal.nombre %></span>
+    </div>
+    <span class="score <%= partido.golesLocal > partido.golesVisitante ? 'winner' : '' %>">
+      <%= partido.golesLocal %>
+    </span>
+  </div>
+  <div class="team-row">
+    <div class="team-info">
+      <div class="team-shield"></div>
+      <span class="team-name"><%= partido.equipoVisitante.nombre %></span>
+    </div>
+    <span class="score <%= partido.golesVisitante > partido.golesLocal ? 'winner' : '' %>">
+      <%= partido.golesVisitante %>
+    </span>
+  </div>
+  <div class="match-meta">
+    Jornada <%= partido.jornada %> • <%= new Date(partido.fecha).toLocaleDateString('es-AR') %>
+  </div>
+</div>
